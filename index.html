@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Degradê Dinâmica</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  /* Fundo com degradê animado */
+  background: linear-gradient(-45deg, #001f4d, #007bff, #00d4ff, #001f4d);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.calculator {
+  width: 340px;
+  /* Efeito de Vidro (Glassmorphism) */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 25px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+/* Leve movimento ao passar o mouse na calculadora */
+.calculator:hover {
+  transform: translateY(-5px);
+}
+
+.display {
+  width: 100%;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 20px;
+  text-align: right;
+  font-size: 2.5rem;
+  padding: 15px;
+  color: white;
+  margin-bottom: 25px;
+  outline: none;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+button {
+  height: 65px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  /* Degradê nos botões */
+  background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.operator {
+  background: linear-gradient(145deg, #00d4ff, #007bff);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.equal {
+  background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+  grid-column: span 2;
+  box-shadow: 0 5px 20px rgba(79, 172, 254, 0.4);
+}
+
+.clear {
+  background: linear-gradient(145deg, #ff5f6d, #ffc371);
+  box-shadow: 0 5px 15px rgba(255, 95, 109, 0.3);
+}
+
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <input type="text" class="display" id="display" disabled placeholder="0">
+  <div class="buttons">
+    <button onclick="clearDisplay()" class="clear">C</button>
+    <button onclick="appendValue('/')" class="operator">÷</button>
+    <button onclick="appendValue('*')" class="operator">×</button>
+    <button onclick="appendValue('-')" class="operator">-</button>
+    
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button onclick="appendValue('+')" class="operator">+</button>
+
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button onclick="appendValue('.')">.</button>
+
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="deleteLast()" class="operator">⌫</button>
+
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="calculate()" class="equal">=</button>
+  </div>
+</div>
+
+<script>
+const display = document.getElementById('display');
+
+function appendValue(value){
+  display.value += value;
+}
+
+function clearDisplay(){
+  display.value = '';
+}
+
+function deleteLast(){
+  display.value = display.value.slice(0, -1);
+}
+
+function calculate(){
+  try{
+    // eval resolve a string matemática
+    let result = eval(display.value);
+    display.value = Number.isInteger(result) ? result : result.toFixed(2);
+  } catch {
+    display.value = 'Erro';
+  }
+}
+</script>
+
+</body>
+</html>
